@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SUPABASE_CA } from '../apps/web/lib/supabase-ca.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -25,6 +26,6 @@ export function pgConfig() {
     user: process.env.SUPABASE_DB_USER,
     password: process.env.SUPABASE_DB_PASSWORD,
     database: process.env.SUPABASE_DB_NAME ?? 'postgres',
-    ssl: { rejectUnauthorized: false },
+    ssl: { ca: SUPABASE_CA },
   };
 }

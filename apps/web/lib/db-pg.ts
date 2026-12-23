@@ -7,6 +7,7 @@
 
 import { Pool } from 'pg';
 import type { SqlExecutor } from '@halfsaid/retrieval';
+import { SUPABASE_CA } from './supabase-ca.mjs';
 
 let pool: Pool | null = null;
 
@@ -18,7 +19,7 @@ function getPool(): Pool {
       user: process.env.SUPABASE_DB_USER,
       password: process.env.SUPABASE_DB_PASSWORD,
       database: process.env.SUPABASE_DB_NAME ?? 'postgres',
-      ssl: { rejectUnauthorized: false },
+      ssl: { ca: SUPABASE_CA },
       max: 5,
     });
   }
