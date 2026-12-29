@@ -106,7 +106,6 @@ export async function generateSuggestions(
     const candidate = composeGenerated({
       text,
       groundingNodeIds,
-      sourceTag: 'yours',
       confidence,
       mode: 'full_utterance',
     });

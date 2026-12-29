@@ -77,7 +77,6 @@ describe('composeGenerated: LLM text grounded in PCG context (D20)', () => {
     const c = composeGenerated({
       text: 'I want to call Sarah',
       groundingNodeIds: ['node-1', 'node-2'],
-      sourceTag: 'yours',
       confidence: 0.85,
       mode: 'full_utterance',
     });
@@ -86,13 +85,15 @@ describe('composeGenerated: LLM text grounded in PCG context (D20)', () => {
     expect(c!.generated).toBe(true);
     expect(c!.provenance.nodeIds).toEqual(['node-1', 'node-2']);
     expect(c!.gate).toBe('ship');
+    // never presented as the user's own words, even when it used their context
+    expect(c!.sourceTag).toBe('ai-suggested');
+    expect(c!.explanation).not.toMatch(/your own/i);
   });
 
   it('allows a cold start — no grounding required', () => {
     const c = composeGenerated({
       text: 'I need help',
       groundingNodeIds: [],
-      sourceTag: 'yours',
       confidence: 0.7,
       mode: 'full_utterance',
     });
@@ -107,7 +108,6 @@ describe('composeGenerated: LLM text grounded in PCG context (D20)', () => {
       composeGenerated({
         text: '   ',
         groundingNodeIds: [],
-        sourceTag: 'yours',
         confidence: 0.9,
         mode: 'full_utterance',
       }),
@@ -116,7 +116,6 @@ describe('composeGenerated: LLM text grounded in PCG context (D20)', () => {
       composeGenerated({
         text: 'hi',
         groundingNodeIds: [],
-        sourceTag: 'yours',
         confidence: 0.3,
         mode: 'full_utterance',
       }),

@@ -29,6 +29,10 @@ npm run build
 HALFSAID_MOCK_MODE=true npm run start --workspace=apps/web   # or with real Supabase env
 ```
 
+When `SUPABASE_DB_HOST` is set, mock sign-in is off whatever `HALFSAID_MOCK_MODE` says: requests need a Supabase
+JWT, so `SUPABASE_JWT_SECRET` must be set too. The web app has no sign-in screen yet and sends no JWT, so for now it
+works in mock mode only.
+
 Set the env from `.env.example` (Supabase pooler fields + `GROQ_API_KEY`). The app
 serves the Canvas, the `/v1` API, and the clinician dashboard.
 

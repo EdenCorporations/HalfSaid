@@ -2,7 +2,7 @@
  * Wires the framework-agnostic @halfsaid/api handlers to real deps (SPEC §12, O4).
  * Server-only — imported only by the /api/v1 route handlers.
  *
- * Auth: Supabase JWT (HS256) in production; in mock mode, the `x-halfsaid-user`
+ * Auth: Supabase JWT (HS256) whenever a real database is configured; in mock mode, the `x-halfsaid-user`
  * header or the demo user (Maya) so the app works offline without secrets.
  *
  * DB: in mock mode, a single in-memory PGlite (migrations + seed + embeddings) so
@@ -20,7 +20,8 @@ import { hasRealDb, pgExecutorFor } from './db-pg';
 /** The seeded demo user (Maya). */
 const DEMO_USER = '00000000-0000-4000-8000-000000000001';
 
-const mockMode = process.env.HALFSAID_MOCK_MODE !== 'false';
+// Mock sign-in trusts a request header, so it must never guard real data: a configured database turns it off.
+const mockMode = process.env.HALFSAID_MOCK_MODE !== 'false' && !hasRealDb();
 
 // --- Mock in-memory database (singleton) ------------------------------------
 let dbPromise: Promise<TestDb> | null = null;

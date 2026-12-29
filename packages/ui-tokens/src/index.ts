@@ -35,6 +35,7 @@ export interface SourceTagToken {
 }
 
 export const SOURCE_TAG_TOKENS = {
+  'ai-suggested': { label: 'AI suggestion', fg: '#1f2937', bg: '#f3f4f6' },
   yours: { label: 'yours', fg: '#1e3a8a', bg: '#dbeafe' },
   'family-validated': { label: 'family-validated', fg: '#3b0764', bg: '#ede9fe' },
   'therapist-approved': { label: 'therapist-approved', fg: '#064e3b', bg: '#d1fae5' },

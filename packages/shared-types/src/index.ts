@@ -99,8 +99,8 @@ export interface PcgEdge {
 /** The three suggestion modes (SPEC §2, feature 6). */
 export type SuggestionMode = 'autocomplete' | 'phrase' | 'full_utterance';
 
-/** Source tag shown on a suggestion card (SPEC §13). */
-export type SourceTag = 'yours' | 'family-validated' | 'therapist-approved';
+/** Source tag shown on a suggestion card (SPEC §13). `ai-suggested` text was written by the LLM, not by a person. */
+export type SourceTag = 'ai-suggested' | 'yours' | 'family-validated' | 'therapist-approved';
 
 /** Confidence gate outcome (SPEC §7.2). `refuse` never produces a card. */
 export type ConfidenceGate = 'ship' | 'sandbox' | 'refuse';

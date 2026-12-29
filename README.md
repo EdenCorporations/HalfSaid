@@ -9,6 +9,11 @@ Not "AI that finishes sentences." A continuously learning **Personal Communicati
 [![Accessibility](https://img.shields.io/badge/a11y-WCAG%202.2%20AA-green)]()
 [![Status](https://img.shields.io/badge/status-MVP-orange)]()
 
+> **What exists today.** A hackathon MVP: Next.js app, Postgres + pgvector schema with row-level security, retrieval,
+> LLM suggestions, speech-to-text and a demo dashboard, on synthetic data. Graphiti, LiveKit, OpenTofu, Cloudflare
+> Workers, SMART on FHIR and clinical pilots below are **planned, not built**. It has not been tested with clinicians or
+> people with aphasia. See [docs/SPEC.md](docs/SPEC.md).
+
 ---
 
 ## Table of Contents

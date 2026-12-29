@@ -65,19 +65,22 @@ export function explanationForSourceTag(tag: SourceTag): string {
       return 'A phrase your family confirmed.';
     case 'yours':
       return 'From your own past words.';
+    case 'ai-suggested':
+      return 'A suggestion for what you might mean.';
   }
 }
 
 /**
  * The single tag shown on a composed card. When multiple items compose one
- * candidate, the weakest provenance wins (therapist > family > yours), so the card
+ * candidate, the weakest provenance wins (therapist > family > yours > AI), so the card
  * never over-claims validation.
  */
 function weakestSourceTag(items: readonly PcgSourceItem[]): SourceTag {
   const rank: Record<SourceTag, number> = {
-    yours: 0,
-    'family-validated': 1,
-    'therapist-approved': 2,
+    'ai-suggested': 0,
+    yours: 1,
+    'family-validated': 2,
+    'therapist-approved': 3,
   };
   return items.reduce<SourceTag>(
     (weakest, item) => (rank[item.sourceTag] < rank[weakest] ? item.sourceTag : weakest),
@@ -156,7 +159,6 @@ export interface GeneratedParams {
    * present, they're recorded as provenance so the grounding stays inspectable.
    */
   readonly groundingNodeIds: readonly string[];
-  readonly sourceTag: SourceTag;
   readonly confidence: number;
   readonly mode: SuggestionMode;
   readonly edgeIds?: readonly string[];
@@ -175,20 +177,18 @@ export function composeGenerated(params: GeneratedParams): SuggestionCandidate |
   }
   if (params.confidence < CONFIDENCE.SANDBOX_FLOOR) return null;
 
-  const grounded = params.groundingNodeIds.length > 0;
   return Object.freeze({
     text,
     mode: params.mode,
-    sourceTag: params.sourceTag,
+    // Context only informed this sentence. Tagging it with a person's source would put words in their mouth.
+    sourceTag: 'ai-suggested',
     confidence: params.confidence,
     gate: params.confidence >= CONFIDENCE.SHIP ? 'ship' : 'sandbox',
     provenance: {
       nodeIds: [...params.groundingNodeIds],
       edgeIds: [...(params.edgeIds ?? [])],
     },
-    explanation: grounded
-      ? explanationForSourceTag(params.sourceTag)
-      : 'A suggestion for what you might mean.',
+    explanation: explanationForSourceTag('ai-suggested'),
     generated: true,
   });
 }
